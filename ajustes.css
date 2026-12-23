@@ -160,4 +160,10 @@ body .page.door .entry .threshold{max-width:94vw}
   outline:3px solid #ffcf52;
   outline-offset:3px
  }
+ body .page.village .land .drifts path:first-child{
+  d:path("M0 68 C260 70 400 112 660 105 S1110 72 1400 78 V320 H0 Z")
+ }
+ body .page.village .land .drifts path:last-child{
+  d:path("M0 120 C300 114 455 150 720 142 S1100 110 1400 122 V320 H0 Z")
+ }
 }
