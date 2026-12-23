@@ -54,7 +54,7 @@ body .page.door .entry .threshold{max-width:94vw}
   left:auto;right:10%
  }
  body .page.village:has(.villageFigure) .objects .friends{
-  position:absolute;left:4%;right:auto;width:36vw;bottom:calc(var(--sceneBottom) - 4svh);
+  position:absolute;left:3%;right:auto;width:34vw;bottom:calc(var(--sceneBottom) - 4svh);
   z-index:4;display:block;opacity:1;visibility:visible;translate:none;transform:none
  }
  body .page.village .villageFigure{
