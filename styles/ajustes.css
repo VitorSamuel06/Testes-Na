@@ -300,10 +300,17 @@ body .page.door .entry .threshold{max-width:94vw}
 body .page.village .lane .snoopyHome{
  left:50%;
  right:auto;
- bottom:62%;
- width:min(13vw,18vh,178px);
+ top:auto;
+ bottom:43%;
+ width:min(13vw,18svh,160px);
  transform:translateX(-50%);
- z-index:2
+ z-index:2;
+ height:auto;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none
 }
 .houseLabel{display:none}
 body .page.village .lane .snoopyHome:focus-visible,
@@ -346,34 +353,17 @@ body .page:is(.red,.green) .living .tipX{
 }
 @media(max-width:620px) and (orientation:portrait){
  body .page.village .lane .snoopyHome{
-  top:32%;
-  bottom:auto;
-  width:min(46vw,176px);
-  height:clamp(112px,16svh,132px);
-  padding:5px 6px 26px;
-  border:1px solid #ceb889;
-  border-radius:18px;
-  background:#fffdf6;
-  box-shadow:0 3px 0 #b6935c55,0 6px 12px #28373a20
+  width:min(34vw,132px)
  }
  body .page.village .lane .snoopyHome:before{content:none}
  body .page.village .lane .snoopyHome>svg{
-  width:min(34vw,124px);
-  max-height:96px
- }
- body .page.village .lane .snoopyHome .houseLabel{
-  position:absolute;
-  right:4px;
-  bottom:6px;
-  left:4px;
-  display:block;
-  color:#144335;
-  font-size:clamp(12px,3vw,14px);
-  font-weight:700;
-  line-height:1.1;
-  text-align:center
+  width:100%;
+  max-height:none
  }
 }
+@media(min-width:521px) and (orientation:landscape){
+  body .page.village .lane .snoopyHome{left:24%;bottom:45%}
+ }
 @media(prefers-reduced-motion:reduce){
  .roomTab{transition:none}
 }
