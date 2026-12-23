@@ -167,3 +167,83 @@ body .page.door .entry .threshold{max-width:94vw}
   d:path("M0 120 C300 114 455 150 720 142 S1100 110 1400 122 V320 H0 Z")
  }
 }
+body .page.village .lane .snoopyHome{
+ left:50%;
+ right:auto;
+ bottom:62%;
+ width:min(13vw,18vh,178px);
+ transform:translateX(-50%);
+ z-index:2
+}
+.houseLabel{display:none}
+body .page.village .lane .snoopyHome:focus-visible,
+.roomTab:focus-visible{outline:3px solid #ffcf52;outline-offset:3px}
+.roomSwitcher{
+ position:relative;
+ left:50%;
+ display:flex;
+ justify-content:center;
+ gap:clamp(6px,1vw,10px);
+ width:min(94vw,420px);
+ margin:0 auto clamp(6px,1svh,10px);
+ translate:-50% 0;
+ z-index:5
+}
+.roomTab{
+ flex:1 1 0;
+ min-width:0;
+ min-height:clamp(34px,4.2svh,42px);
+ padding:7px clamp(4px,1vw,10px);
+ border:1px solid #fff3d4;
+ border-radius:999px;
+ background:#102f3ecc;
+ color:#fff9e8;
+ font:800 clamp(11px,3vw,16px)/1.1 Nunito,sans-serif;
+ white-space:nowrap;
+ cursor:pointer;
+ transition:background-color .18s ease,transform .18s ease
+}
+.roomTab[aria-pressed=true]{
+ border-color:#fff1b7;
+ background:#f6cb68;
+ color:#4e2c20;
+ box-shadow:0 2px 6px #0003
+}
+.roomTab:hover{transform:translateY(-1px)}
+body .page:is(.red,.green) .living header h2{margin:0}
+body .page:is(.red,.green) .living .tipX{
+ top:calc(var(--titleY) + var(--titleSize)*1.23 + clamp(24px,6svh,52px))
+}
+@media(max-width:620px) and (orientation:portrait){
+ body .page.village .lane .snoopyHome{
+  top:32%;
+  bottom:auto;
+  width:min(46vw,176px);
+  height:clamp(112px,16svh,132px);
+  padding:5px 6px 26px;
+  border:1px solid #ceb889;
+  border-radius:18px;
+  background:#fffdf6;
+  box-shadow:0 3px 0 #b6935c55,0 6px 12px #28373a20
+ }
+ body .page.village .lane .snoopyHome:before{content:none}
+ body .page.village .lane .snoopyHome>svg{
+  width:min(34vw,124px);
+  max-height:96px
+ }
+ body .page.village .lane .snoopyHome .houseLabel{
+  position:absolute;
+  right:4px;
+  bottom:6px;
+  left:4px;
+  display:block;
+  color:#144335;
+  font-size:clamp(12px,3vw,14px);
+  font-weight:700;
+  line-height:1.1;
+  text-align:center
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .roomTab{transition:none}
+}
