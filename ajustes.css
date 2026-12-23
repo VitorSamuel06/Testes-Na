@@ -88,3 +88,32 @@ body .page.door .entry .threshold{max-width:94vw}
  body .page .letterpaper{padding:16px 24px}
  body .page .bethTools button{padding:6px 9px}
 }
+@media(orientation:landscape) and (max-height:520px) and (min-width:521px){
+ body .page.village .objects{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(8px,1.5vw,14px);
+  padding-inline:clamp(10px,2vw,24px);
+  align-items:end
+ }
+ body .page.village .objects .obj:is(.bigtree,.phono,.souvenir,.mailbox){
+  position:static!important;
+  transform:none!important;
+  width:100%!important;
+  min-width:0;
+  height:clamp(62px,16svh,92px)
+ }
+ body .page.village .objects .obj span{
+  position:static;
+  width:100%;
+  min-width:0;
+  padding:4px 2px
+ }
+ body .page.village .objects .obj>img,
+ body .page.village .objects .obj>svg,
+ body .page.village .objects .obj .little-globe{
+  position:static;
+  width:min(14vw,8svh,64px);
+  height:min(14vw,8svh,64px)
+ }
+}

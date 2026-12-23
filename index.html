@@ -130,8 +130,6 @@ function radioUserList(){
   {src:"vince-guaraldi-linus-and-lucy.mp3",title:"Linus And Lucy",artist:"Vince Guaraldi Trio",local:true},
   {src:"we-wish-you-a-merry-christmas-jazz.mp3",title:"We Wish You a Merry Christmas (Instrumental Jazz)",artist:"Instrumental Jazz",local:true},
   {src:"wham-last-christmas.mp3",title:"Last Christmas",artist:"Wham!",local:true},
-  {src:"yjhxfmpqpiM.mp3",title:"YjhxfMPQpiM",artist:"Christmas Collection",local:true},
-  {src:"zbpwc3vvceo.mp3",title:"zBpWC3vvCEo",artist:"Christmas Collection",local:true},
   {src:"andy-williams-most-wonderful-time.mp3",title:"It's the Most Wonderful Time of the Year",artist:"Andy Williams",local:true},
   {src:"bobby-helms-jingle-bell-rock.mp3",title:"Jingle Bell Rock",artist:"Bobby Helms",local:true},
   {src:"brenda-lee-rockin-around.mp3",title:"Rockin' Around The Christmas Tree",artist:"Brenda Lee",local:true},
@@ -313,22 +311,23 @@ function JM({close:a}){const[A,n]=st.useState(()=>{try{return localStorage.getIt
       glass = canvas.closest(".globe"),
       rand = Math.random;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pixels=Math.min(640,Math.max(320,Math.round(glass.clientWidth*1.55)));canvas.width=canvas.height=pixels;
+    const pixels=Math.min(560,Math.max(320,Math.round(glass.clientWidth*1.55)));canvas.width=canvas.height=pixels;
     ctx.setTransform(pixels/400,0,0,pixels/400,pixels/2,pixels/2);
-    const particles = Array.from({ length: behind?150:75 }, (_, i) => {
+    const particleCount=behind?175:110,driftCount=behind?110:52;
+    const particles = Array.from({ length: particleCount }, (_, i) => {
       const depth = rand(),
         x = (rand() - 0.5) * 310,
         floor = 92 + depth * 55 - 0.00055 * x * x;
       return {
         x,
-        y: i < (behind?94:36) ? rand() * 250 - 150 : floor,
+        y: i < driftCount ? rand() * 250 - 150 : floor,
         depth,
         floor,
         r: behind ? .68+1.25*depth : 1+1.5*depth,
         phase: rand() * 6.28,
         vx: 0,
         vy: 0,
-        drift: i < (behind?94:36),
+        drift: i < driftCount,
         glint: i % 21 === 0,
       };
     });
@@ -338,7 +337,7 @@ function JM({close:a}){const[A,n]=st.useState(()=>{try{return localStorage.getIt
       elapsed = 20,
       rock;
     function frame(now) {
-      if(panelOpen||document.hidden||now-prev<15.5){id=requestAnimationFrame(frame);return}const dt = Math.min(0.05,(now-prev)/1000);
+      if(panelOpen||document.hidden||now-prev<31){id=requestAnimationFrame(frame);return}const dt = Math.min(0.05,(now-prev)/1000);
       prev = now;
       elapsed += dt;
       if (last !== pulse.current) {
@@ -3554,4 +3553,4 @@ body .page .bulbHD{filter:none}
 @media(min-width:521px) and (max-aspect-ratio:27/20){
  body .page.village .objects .obj span{min-width:0}
 }
-</style><link rel="preload" as="image" href="inicio.webp"><link rel="stylesheet" href="ajustes.css?v=20261222e"></head><body style="margin:0;background:#a31428"><div id="root"></div></body></html>
+</style><link rel="preload" as="image" href="inicio.webp"><link rel="stylesheet" href="ajustes.css?v=20261223"></head><body style="margin:0;background:#a31428"><div id="root"></div></body></html>
