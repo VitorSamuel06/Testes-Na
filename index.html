@@ -448,7 +448,8 @@ function posePlayer(root,channel,cabin=false){
    let value=item.value
    if(shape===b.shape&&item.value!==next.value){
     value=item.parts[0]
-    for(let k=0;k<item.n.length;k++)value+=Math.round((item.n[k]+(next.n[k]-item.n[k])*t)*1000)/1000+item.parts[k+1]
+    const eased=t*t*(3-2*t)
+    for(let k=0;k<item.n.length;k++)value+=Math.round((item.n[k]+(next.n[k]-item.n[k])*eased)*1000)/1000+item.parts[k+1]
    }
    if(previous[i]!==value){
     nodes[i].setAttribute("transform",value)
@@ -501,7 +502,7 @@ function CabinScene({ shake }) {
             )
           : 0;
       dogPose(t);birdPose(t);
-      tilt += (target - tilt) * 0.11;
+      tilt += (target - tilt) * 0.075;
       front.setAttribute("transform", "translate(" + tilt * 10 + " 0)");
       back.setAttribute("transform", "translate(" + -tilt * 11 + " 0)");
       dog.setAttribute(
@@ -1228,7 +1229,7 @@ function HdFir({ bits }) {
     function next(now) {
       if (!ref.current) return;
       id = requestAnimationFrame(next);
-      if(document.hidden||panelOpen||now-previous<31)return;
+      if(document.hidden||panelOpen||now-previous<15.5)return;
       previous = now;
       let t = (now - origin.current) / 1000,
         d = Math.max(0, (now - begin) / 1000),
@@ -3553,4 +3554,4 @@ body .page .bulbHD{filter:none}
 @media(min-width:521px) and (max-aspect-ratio:27/20){
  body .page.village .objects .obj span{min-width:0}
 }
-</style><link rel="preload" as="image" href="inicio.webp"><link rel="stylesheet" href="ajustes.css?v=20261223"></head><body style="margin:0;background:#a31428"><div id="root"></div></body></html>
+</style><link rel="preload" as="image" href="inicio.webp"><link rel="stylesheet" href="ajustes.css?v=20261223b"></head><body style="margin:0;background:#a31428"><div id="root"></div></body></html>
