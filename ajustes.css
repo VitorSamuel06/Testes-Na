@@ -117,3 +117,47 @@ body .page.door .entry .threshold{max-width:94vw}
   height:min(14vw,8svh,64px)
  }
 }
+@media(max-width:620px) and (orientation:portrait){
+ body .page.village .lane .chalet{
+  top:36%;
+  bottom:auto;
+  left:4%;
+  right:auto;
+  width:min(36vw,140px);
+  height:clamp(94px,12svh,104px);
+  padding:6px 6px 24px;
+  box-sizing:border-box;
+  background:#fffdf6;
+  border:1px solid #ceb889;
+  border-radius:16px;
+  box-shadow:0 3px 0 #b6935c55,0 6px 12px #28373a20;
+  z-index:2
+ }
+ body .page.village .lane .home1{
+  left:auto;
+  right:4%
+ }
+ body .page.village .lane .chalet>svg{
+  width:min(24vw,80px);
+  max-height:68px
+ }
+ body .page.village .lane .chalet:before{
+  content:"Casa verde";
+  position:absolute;
+  right:4px;
+  bottom:6px;
+  left:4px;
+  color:#144335;
+  font-size:clamp(12px,3vw,14px);
+  font-weight:700;
+  line-height:1.1;
+  text-align:center
+ }
+ body .page.village .lane .home1:before{content:"Casa vermelha"}
+ body .page.village .lane .chalet .beaconStar,
+ body .page.village .lane .chalet .smoke{display:none}
+ body .page.village .lane .chalet:focus-visible{
+  outline:3px solid #ffcf52;
+  outline-offset:3px
+ }
+}
